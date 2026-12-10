@@ -1,0 +1,721 @@
+/* Lens console: all styles are deliberately confined to the control panel. */
+.control {
+  --console-surface: var(--surface, #e8e6e1);
+  --console-ink: var(--ink, #252522);
+  --console-muted: var(--muted, #555650);
+  --console-blue: var(--blue, #1769cc);
+  --console-mono: var(--mono, "SFMono-Regular", Consolas, monospace);
+  --console-raised:
+    -3px -3px 7px rgb(255 255 255 / 72%), 3px 4px 7px rgb(88 84 75 / 17%),
+    inset 0 1px 0 rgb(255 255 255 / 65%);
+  --console-inset:
+    inset 2px 3px 5px rgb(85 81 72 / 19%),
+    inset -2px -2px 4px rgb(255 255 255 / 72%), 0 1px 0 rgb(255 255 255 / 55%);
+  box-sizing: border-box;
+  min-width: 0;
+  align-self: start;
+  color: var(--console-ink);
+  background: linear-gradient(
+    135deg,
+    #eeece7 0%,
+    var(--console-surface) 58%,
+    #e3e1db 100%
+  );
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 22px;
+  box-shadow:
+    -6px -6px 16px rgb(255 255 255 / 65%),
+    7px 10px 22px rgb(78 73 63 / 17%),
+    inset 0 1px 0 #fff9,
+    inset -1px -1px 0 rgb(116 109 94 / 10%);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  isolation: isolate;
+  color-scheme: light;
+}
+
+.control *,
+.control *::before,
+.control *::after {
+  box-sizing: border-box;
+}
+
+.control button,
+.control input {
+  font: inherit;
+  color: inherit;
+}
+
+.control button {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.control button:focus-visible,
+.control input:focus-visible,
+.control a:focus-visible {
+  outline: 2px solid var(--console-blue);
+  outline-offset: 4px;
+}
+
+.control svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.control .control-heading {
+  padding: 17px 20px 12px;
+}
+
+.control .section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--console-muted);
+  font-family: var(--console-mono);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 1.5px;
+}
+
+.control .red-square {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 2px;
+  background: var(--console-ink);
+  box-shadow:
+    inset 1px 1px 1px #fff3,
+    0 1px 0 #fff;
+}
+
+.control .control-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 7px;
+}
+
+.control .control-title h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  text-shadow: 0 1px 0 #fff9;
+}
+
+.control .control-title > svg {
+  color: var(--console-muted);
+  filter: drop-shadow(0 1px 0 #fffa);
+}
+
+.control .control-body {
+  min-width: 0;
+  padding: 0 18px 17px;
+}
+
+.control .lens-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.control .lens-choice {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 11px 4px 5px;
+  border: 1px solid rgb(255 255 255 / 49%);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #eeece7, #e6e4de);
+  box-shadow: var(--console-raised);
+  text-align: left;
+  transition:
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.control .lens-choice.selected,
+.control .lens-choice[aria-pressed="true"],
+.control .lens-choice:active {
+  border-color: rgb(129 123 110 / 13%);
+  background: linear-gradient(135deg, #dddbd5, #e5e3dd);
+  box-shadow: var(--console-inset);
+}
+
+.control .lens-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: 10px;
+  color: #fff;
+  font-family: var(--console-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  text-indent: -2px;
+  text-shadow: 0 1px 2px #0005;
+  box-shadow:
+    inset 1px 1px 2px #fff5,
+    inset -1px -2px 3px #0002,
+    1px 2px 3px rgb(69 64 56 / 18%);
+}
+
+.control .lens-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #fff2, transparent 55%, #0001);
+}
+
+.control .tile-noel {
+  background: linear-gradient(145deg, #789984, #3e6556 55%, #b4a477);
+}
+
+.control .tile-dots {
+  background-image:
+    radial-gradient(circle, #eed5ab 1.5px, transparent 2px),
+    linear-gradient(135deg, #c7aa84, #937762);
+  background-size:
+    7px 7px,
+    100% 100%;
+}
+
+.control .tile-ripple {
+  background: repeating-radial-gradient(
+    ellipse at 15% 75%,
+    #9aa7a2 0 2px,
+    #dce0d6 3px 5px,
+    #657f7e 6px 7px
+  );
+}
+
+.control .tile-bricks {
+  background-image:
+    linear-gradient(0deg, transparent 82%, #e9d9c4 82%),
+    repeating-linear-gradient(90deg, transparent 0 10px, #e9d9c4 10px 12px),
+    linear-gradient(140deg, #cb9b7b, #9d6d58);
+  background-size:
+    100% 9px,
+    24px 18px,
+    100% 100%;
+}
+
+.control .tile-blue {
+  background: linear-gradient(
+    140deg,
+    #aec2d1,
+    #567b9f 46%,
+    #234d76 80%,
+    #84a2b7
+  );
+}
+
+.control .lens-name {
+  display: flex;
+  align-items: baseline;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.control .lens-name b {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.control .lens-name small {
+  color: var(--console-muted);
+  font-family: var(--console-mono);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.control .lens-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--console-muted);
+  font-family: var(--console-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.control .lens-choice.selected .lens-number,
+.control .lens-choice[aria-pressed="true"] .lens-number {
+  color: #fff;
+  background: linear-gradient(135deg, #3383df, var(--console-blue));
+  box-shadow:
+    inset 0 1px 1px #fff5,
+    0 1px 3px #154e7e40;
+}
+
+.control .lens-number svg {
+  stroke-width: 2.5;
+}
+
+.control .controls-rule {
+  height: 1px;
+  margin: 12px 2px 10px;
+  background: rgb(106 101 89 / 18%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 75%);
+}
+
+.control .range-box {
+  min-width: 0;
+  margin: 0 2px 4px;
+}
+
+.control .setting-head,
+.control .settings-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 9px;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.control .setting-head label,
+.control .settings-head label,
+.control .motion-row > span {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.control .setting-head small,
+.control .settings-head small,
+.control .motion-row small {
+  color: var(--console-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.control .number {
+  flex-shrink: 0;
+  min-width: 35px;
+  color: var(--console-ink);
+  font-family: var(--console-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.control input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--console-blue);
+}
+
+.control input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 8px;
+  background: linear-gradient(
+    to right,
+    var(--console-blue) 0%,
+    var(--console-blue) var(--range, 50%),
+    #d2d0c9 var(--range, 50%),
+    #d2d0c9 100%
+  );
+  box-shadow:
+    inset 1px 2px 3px #625d4936,
+    inset 0 -1px 1px #fff8,
+    0 1px 0 #fffb;
+}
+
+.control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 19px;
+  height: 23px;
+  margin-top: -8px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fff 10%, #faf9f6 58%, #e8e6df);
+  box-shadow:
+    -1px -1px 2px #fffa,
+    2px 3px 4px #625c4e4d,
+    inset -1px -1px 1px #b0aa9826;
+}
+
+.control input[type="range"]::-moz-range-track {
+  height: 7px;
+  border-radius: 8px;
+  background: #d2d0c9;
+  box-shadow:
+    inset 1px 2px 3px #625d4936,
+    inset 0 -1px 1px #fff8,
+    0 1px 0 #fffb;
+}
+
+.control input[type="range"]::-moz-range-progress {
+  height: 7px;
+  border-radius: 8px;
+  background: var(--console-blue);
+  box-shadow: inset 0 1px 2px #154d7b40;
+}
+
+.control input[type="range"]::-moz-range-thumb {
+  width: 17px;
+  height: 21px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fff 10%, #faf9f6 58%, #e8e6df);
+  box-shadow:
+    -1px -1px 2px #fffa,
+    2px 3px 4px #625c4e4d,
+    inset -1px -1px 1px #b0aa9826;
+}
+
+.control .motion-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  margin: 0 2px;
+}
+
+.control .toggle {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid rgb(121 114 99 / 13%);
+  border-radius: 20px;
+  background: #d2d0c9;
+  box-shadow: var(--console-inset);
+  transition: background-color 160ms ease;
+}
+
+/* The transparent hit area keeps the compact physical switch easy to touch. */
+.control .toggle::before {
+  content: "";
+  position: absolute;
+  inset: -9px 0;
+}
+
+.control .toggle i {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff, #f5f3ed);
+  box-shadow:
+    1px 2px 3px #514b3c59,
+    inset 0 -1px 1px #ada59126;
+  transform: translateX(0);
+  transition: transform 160ms ease;
+}
+
+.control .toggle.on,
+.control .toggle[aria-checked="true"] {
+  background: var(--console-blue);
+  box-shadow:
+    inset 1px 2px 4px #0b397d66,
+    inset -1px -1px 2px #5fa1e65c,
+    0 1px 0 #fffb;
+}
+
+.control .toggle.on i,
+.control .toggle[aria-checked="true"] i {
+  transform: translateX(18px);
+}
+
+.control .camera-btn,
+.control .calibrate {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 11px;
+  color: var(--console-ink);
+  background: linear-gradient(135deg, #f1efea, #e5e3dd);
+  box-shadow: var(--console-raised);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  transition:
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.control .camera-btn > svg {
+  margin-right: 1px;
+}
+
+.control .btn-eng {
+  margin-left: auto;
+  color: var(--console-muted);
+  font-family: var(--console-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.control .camera-btn:active,
+.control .calibrate:active:not(:disabled) {
+  background: #e0ded7;
+  border-color: rgb(121 114 99 / 16%);
+  box-shadow: var(--console-inset);
+}
+
+.control .private {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 11px;
+  color: var(--console-muted);
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.control .private svg {
+  margin-top: 1px;
+}
+
+.control .error-msg {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #9b5c3933;
+  border-left: 3px solid #945632;
+  border-radius: 9px;
+  color: #673d29;
+  background: #e5dcd2;
+  box-shadow:
+    inset 1px 2px 4px #6f543315,
+    0 1px 0 #fffa;
+  font-size: 11px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.control .cal-panel {
+  margin-top: 16px;
+  padding: 13px 12px 11px;
+  border: 1px solid rgb(118 112 98 / 12%);
+  border-radius: 12px;
+  background: #e3e1db;
+  box-shadow: var(--console-inset);
+}
+
+.control .cal-panel .section-kicker {
+  margin-bottom: 5px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.control .cal-panel .motion-row {
+  margin: 0;
+}
+
+.control .calibrate {
+  margin-top: 6px;
+  min-height: 40px;
+  padding: 9px;
+  font-size: 11px;
+}
+
+.control .calibrate small {
+  color: var(--console-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.control .cal-panel p {
+  margin: 10px 1px 0;
+  color: var(--console-muted);
+  font-size: 10px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.control button:disabled,
+.control input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.control .calibrate:disabled {
+  background: #dfddd6;
+  box-shadow: var(--console-inset);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control .lens-choice:hover:not(.selected):not([aria-pressed="true"]) {
+    border-color: #fff;
+    background: linear-gradient(135deg, #f3f1ec, #e8e6df);
+    box-shadow:
+      -3px -3px 8px #ffffffb8,
+      3px 5px 9px #58544b33,
+      inset 0 1px 0 #fff;
+  }
+
+  .control .camera-btn:hover,
+  .control .calibrate:hover:not(:disabled) {
+    border-color: #fff;
+    box-shadow:
+      -3px -3px 8px #ffffffc2,
+      3px 5px 9px #58544b33,
+      inset 0 1px 0 #fff;
+  }
+
+  .control .camera-btn:active,
+  .control .calibrate:active:not(:disabled) {
+    box-shadow: var(--console-inset);
+  }
+}
+
+@media (max-width: 600px) {
+  .control {
+    border-radius: 18px;
+  }
+
+  .control .control-heading {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .control .control-body {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .control .lens-choice {
+    min-height: 46px;
+  }
+
+  .control input[type="range"] {
+    height: 34px;
+  }
+
+  .control .motion-row {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .control .lens-name {
+    display: block;
+  }
+
+  .control .lens-name small {
+    display: block;
+    margin-top: 1px;
+    font-size: 9px;
+  }
+
+  .control .btn-eng {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  .control .setting-head small,
+  .control .settings-head small,
+  .control .motion-row small {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control button,
+  .control .toggle i {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .control,
+  .control .lens-choice,
+  .control .camera-btn,
+  .control .calibrate,
+  .control .cal-panel,
+  .control .toggle,
+  .control .error-msg {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .control .lens-choice.selected,
+  .control .lens-choice[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  .control .lens-choice.selected .lens-number,
+  .control .lens-choice[aria-pressed="true"] .lens-number {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .control .toggle i {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    box-shadow: none;
+  }
+
+  .control .toggle[aria-checked="true"] {
+    border: 2px solid Highlight;
+  }
+
+  .control input[type="range"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
+
+  .control button:focus-visible,
+  .control input:focus-visible,
+  .control a:focus-visible {
+    outline-color: Highlight;
+  }
+}
